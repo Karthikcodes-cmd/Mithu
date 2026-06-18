@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Cafe - Owner Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Glowing Blobs -->
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-mug-hot"></i> AURA<span>CAFE</span> <span style="font-size: 0.9rem; font-family: var(--font-sans); background: var(--accent); color: var(--bg-color); padding: 0.2rem 0.6rem; border-radius: 4px; margin-left: 0.5rem; font-weight:700;">OWNER PORTAL</span>
+    </div>
+    <nav>
+      <a href="index.html" target="_blank"><i class="fa-solid fa-store"></i> Customer Cafe Page</a>
+      <button id="logout-btn" style="display: none; color: var(--danger); font-weight:600;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </nav>
+  </header>
+
+  <!-- Owner Dashboard App wrapper -->
+  <main class="owner-layout">
+
+    <!-- 1. Password Protection Screen -->
+    <div class="owner-login-container" id="login-container">
+      <i class="fa-solid fa-lock fa-3x" style="color: var(--accent); margin-bottom: 1.5rem;"></i>
+      <h2 class="modal-title">Access Dashboard</h2>
+      <p class="modal-subtitle" style="margin-bottom: 2rem;">Please enter the owner credential passcode to view and manage cafe statistics, stock, and orders.</p>
+      
+      <form id="login-form">
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label" for="owner-password">Passcode</label>
+          <input type="password" id="owner-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="submit-checkout-btn">
+          Verify & Enter <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: 0.5rem;"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. Dashboard Panel (Visible after authentication) -->
+    <div id="dashboard-content" style="display: none;">
+      
+      <!-- Statistics Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Total Orders</span>
+          <span class="stat-value" id="stat-total-orders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Active Orders</span>
+          <span class="stat-value" id="stat-active-orders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Revenue</span>
+          <span class="stat-value" id="stat-total-revenue">$0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Connection Status</span>
+          <span class="stat-value" style="font-size: 1.25rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+            <i class="fa-solid fa-circle" id="connection-indicator" style="color: var(--success); font-size: 0.8rem; animation: pulse 1.5s infinite;"></i> 
+            Live Feed Polling
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="owner-tabs">
+        <button class="owner-tab-btn active" id="tab-orders">
+          <i class="fa-solid fa-clipboard-list"></i> Customer Orders
+        </button>
+        <button class="owner-tab-btn" id="tab-stock">
+          <i class="fa-solid fa-boxes-stacked"></i> Stock & Inventory Manager
+        </button>
+      </div>
+
+      <!-- Tab 1: Orders Panel -->
+      <section class="owner-panel active" id="panel-orders">
+        <h2 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">Incoming Requests</h2>
+        <div class="orders-list" id="orders-list-container">
+          <div style="text-align: center; color: var(--text-muted); padding: 4rem;">
+            <i class="fa-solid fa-spinner fa-spin fa-2xl" style="color: var(--accent); margin-bottom: 1rem;"></i>
+            <p>Loading customer orders...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Stock Panel -->
+      <section class="owner-panel" id="panel-stock">
+        <h2 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">Menu Stock Levels</h2>
+        <div class="stock-grid" id="stock-grid-container">
+          <!-- Dynamically filled with stock items -->
+          <div style="text-align: center; color: var(--text-muted); padding: 4rem; grid-column: 1/-1;">
+            <i class="fa-solid fa-spinner fa-spin fa-2xl" style="color: var(--accent); margin-bottom: 1rem;"></i>
+            <p>Loading inventory...</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <span>Aura Cafe</span> Owner Management Console. Secured Environment.</p>
+  </footer>
+
+  <script src="js/owner.js"></script>
+</body>
+</html>

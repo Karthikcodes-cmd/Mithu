@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Cafe - Premium Brew & Gourmet Bites</title>
+  <meta name="description" content="Experience premium coffee, fresh burgers, and artisan starters at Aura Cafe. Order online for instant live tracking.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Background Blobs -->
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+
+  <!-- Header / Navigation -->
+  <header id="main-header">
+    <div class="logo">
+      <i class="fa-solid fa-mug-hot"></i> AURA<span>CAFE</span>
+    </div>
+    <nav>
+      <a href="#" class="active" id="nav-home">Home</a>
+      <a href="#menu" id="nav-menu">Menu</a>
+      <a href="owner.html" id="nav-owner" target="_blank"><i class="fa-solid fa-user-tie"></i> Owner Portal</a>
+      <button class="cart-icon-btn" id="open-cart-btn" aria-label="Open Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <div class="cart-badge" id="cart-badge-count">0</div>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero / Welcome Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h3 class="hero-subtitle">Welcome to Aura Cafe</h3>
+      <h1 class="hero-title">Crafted with Passion,<br>Served with Love.</h1>
+      <p class="hero-desc">Indulge in our artisan coffee blends, sizzling gourmet burgers, and fresh, crispy starters made daily by our culinary experts.</p>
+      <a href="#menu" class="explore-btn" id="hero-explore-btn">
+        Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll to Explore</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <span class="section-subtitle">Our Specialties</span>
+      <h2 class="section-title">Explore Culinary Delights</h2>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="categories-container" id="category-tabs-container">
+      <button class="category-tab active" data-category="all">All Items</button>
+      <button class="category-tab" data-category="starters">Starters</button>
+      <button class="category-tab" data-category="burgers">Burgers</button>
+      <button class="category-tab" data-category="cooldrinks">Cool Drinks</button>
+      <button class="category-tab" data-category="hotcoffee">Hot Coffee</button>
+      <button class="category-tab" data-category="desserts">Desserts</button>
+    </div>
+
+    <!-- Food Cards Grid -->
+    <div class="menu-grid" id="menu-grid">
+      <!-- Cards will be dynamically inserted here via app.js -->
+      <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem;">
+        <i class="fa-solid fa-spinner fa-spin fa-2xl" style="color: var(--accent); margin-bottom: 1rem;"></i>
+        <p>Loading our delicious menu...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Basket</h2>
+      <button class="close-cart-btn" id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="cart-items-list" id="cart-items-container">
+      <!-- Cart items inserted dynamically -->
+      <div class="cart-empty-message">
+        <i class="fa-solid fa-basket-shopping fa-3x" style="opacity: 0.2; margin-bottom: 1rem;"></i>
+        <p>Your basket is currently empty.</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span class="cart-total-price" id="cart-total-display">$0.00</span>
+      </div>
+      <button class="confirm-order-btn" id="confirm-order-btn" disabled>
+        Confirm Order <i class="fa-solid fa-circle-check" style="margin-left: 0.5rem;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 1: Checkout Customer Details Form -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+      <button class="close-modal-btn" id="close-checkout-btn"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title">Order Details</h2>
+      <p class="modal-subtitle">Please fill in your information to complete the order. Your order details will be stored in our secure database.</p>
+      
+      <form id="checkout-form">
+        <div class="form-group">
+          <label class="form-label" for="cust-name">Full Name</label>
+          <input type="text" id="cust-name" class="form-input" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="cust-email">Email Address</label>
+          <input type="email" id="cust-email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="cust-phone">Phone Number</label>
+          <input type="tel" id="cust-phone" class="form-input" placeholder="+1 (555) 019-2834" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="cust-address">Delivery / Table Address</label>
+          <textarea id="cust-address" class="form-input" placeholder="Suite 404, Table #12, or Street Address" required></textarea>
+        </div>
+        
+        <button type="submit" class="submit-checkout-btn">
+          Submit & Pay Order <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: 0.5rem;"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Real-time Order Live Tracking -->
+  <div class="modal-overlay" id="tracking-modal">
+    <div class="modal-content">
+      <button class="close-modal-btn" id="close-tracking-btn"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" style="text-align: center;">Live Order Tracker</h2>
+      <p class="modal-subtitle" id="tracking-order-id-label" style="text-align: center; color: var(--accent); font-weight: 700; margin-bottom: 1.5rem;"></p>
+      
+      <div class="tracking-stepper">
+        <!-- Step 1 -->
+        <div class="tracking-step" id="step-pending">
+          <div class="step-indicator"><i class="fa-solid fa-clock"></i></div>
+          <div class="step-details">
+            <div class="step-title">Order Received</div>
+            <div class="step-desc">Awaiting owner review and confirmation.</div>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="tracking-step" id="step-preparing">
+          <div class="step-indicator"><i class="fa-solid fa-fire-burner"></i></div>
+          <div class="step-details">
+            <div class="step-title">Preparing in Kitchen</div>
+            <div class="step-desc">Our chefs are preparing your delicious meals.</div>
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="tracking-step" id="step-ready">
+          <div class="step-indicator"><i class="fa-solid fa-bell"></i></div>
+          <div class="step-details">
+            <div class="step-title">Ready for Pickup / Table</div>
+            <div class="step-desc">Your fresh order is hot and ready for collection!</div>
+          </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="tracking-step" id="step-completed">
+          <div class="step-indicator"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="step-details">
+            <div class="step-title">Completed</div>
+            <div class="step-desc">Delivered and enjoyed. Thank you for dining with us!</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic;">
+          This panel updates in real-time. Do not close this screen if you want to track live status.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <span>Aura Cafe</span>. All Rights Reserved. Crafted for delicious experiences.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

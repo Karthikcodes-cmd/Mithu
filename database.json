@@ -1,0 +1,144 @@
+{
+  "menu": [
+    {
+      "id": "s1",
+      "name": "Mozzarella Sticks",
+      "category": "starters",
+      "price": 8.99,
+      "stock": 19,
+      "description": "Crispy breaded mozzarella with marinara dip.",
+      "icon": "🧀"
+    },
+    {
+      "id": "s2",
+      "name": "Loaded Potato Skins",
+      "category": "starters",
+      "price": 10.99,
+      "stock": 15,
+      "description": "Filled with melted cheddar, crispy bacon, and sour cream.",
+      "icon": "🥔"
+    },
+    {
+      "id": "s3",
+      "name": "Garlic Butter Shrimps",
+      "category": "starters",
+      "price": 12.99,
+      "stock": 10,
+      "description": "Sautéed in a rich garlic butter white wine sauce.",
+      "icon": "🍤"
+    },
+    {
+      "id": "b1",
+      "name": "Gourmet Truffle Burger",
+      "category": "burgers",
+      "price": 15.99,
+      "stock": 12,
+      "description": "Angus beef, truffle aioli, swiss cheese, caramelized onions.",
+      "icon": "🍔"
+    },
+    {
+      "id": "b2",
+      "name": "Spicy Chicken Deluxe",
+      "category": "burgers",
+      "price": 13.99,
+      "stock": 18,
+      "description": "Crispy chicken breast, spicy mayo, pickles, brioche bun.",
+      "icon": "🍗"
+    },
+    {
+      "id": "b3",
+      "name": "Classic Cheese Burger",
+      "category": "burgers",
+      "price": 12.99,
+      "stock": 25,
+      "description": "Juicy beef patty, cheddar, lettuce, tomato, house sauce.",
+      "icon": "🍔"
+    },
+    {
+      "id": "d1",
+      "name": "Iced Passion Matchafruit",
+      "category": "cooldrinks",
+      "price": 6.49,
+      "stock": 30,
+      "description": "Premium matcha layered over sweet passionfruit juice.",
+      "icon": "🍵"
+    },
+    {
+      "id": "d2",
+      "name": "Mint Mojito Fizz",
+      "category": "cooldrinks",
+      "price": 5.99,
+      "stock": 40,
+      "description": "Fresh mint, lime juice, sparkling water, simple syrup.",
+      "icon": "🍹"
+    },
+    {
+      "id": "d3",
+      "name": "Wild Berry Smoothie",
+      "category": "cooldrinks",
+      "price": 6.99,
+      "stock": 20,
+      "description": "Blended strawberries, blueberries, raspberries, yogurt.",
+      "icon": "🥤"
+    },
+    {
+      "id": "c1",
+      "name": "Salted Caramel Latte",
+      "category": "hotcoffee",
+      "price": 5.49,
+      "stock": 35,
+      "description": "Rich espresso, steamed milk, house-made salted caramel syrup.",
+      "icon": "☕"
+    },
+    {
+      "id": "c2",
+      "name": "Classic Flat White",
+      "category": "hotcoffee",
+      "price": 4.99,
+      "stock": 50,
+      "description": "Double shot espresso with velvety micro-foam.",
+      "icon": "☕"
+    },
+    {
+      "id": "e1",
+      "name": "Lava Chocolate Cake",
+      "category": "desserts",
+      "price": 8.99,
+      "stock": 15,
+      "description": "Warm chocolate cake with molten center, vanilla ice cream.",
+      "icon": "🍰"
+    },
+    {
+      "id": "e2",
+      "name": "New York Cheesecake",
+      "category": "desserts",
+      "price": 7.99,
+      "stock": 12,
+      "description": "Creamy baked cheesecake with strawberry compote.",
+      "icon": "🍰"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-344366-867",
+      "customer": {
+        "name": "Karthik S",
+        "email": "karthiksolaisamy5@gmail.com",
+        "phone": "+919345587584",
+        "address": "saravanampatti,  post  viswasapuram"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "name": "Mozzarella Sticks",
+          "price": 8.99,
+          "quantity": 1,
+          "icon": "🧀"
+        }
+      ],
+      "total": 8.99,
+      "status": "Pending",
+      "timestamp": "2026-06-18T06:15:44.366Z"
+    }
+  ]
+}
